@@ -1,0 +1,16 @@
+-Khi dang nhap su dung :
+
+ + Quyen admin:
+  username:admin
+  pass:12345
+
+-Mat khau cac tai khoan mac dinh deu la : 12345
+
+if (addnew == true)
+{
+    sql = string.Format("INSERT INTO NhanVien (MaNguoiDung, HoTen, GioiTinh, NgaySinh, CCCD, SoDienThoai, Email, DiaChi, MaChucVu) VALUES ('{0}', N'{1}', N'{2}', '{3}', '{4}', '{5}', '{6}', N'{7}', '{8}')", manv, hoten, gioitinh, ngaysinh.ToString("yyyy-MM-dd"), cccd, sodt, email, diachi, machucvu);
+}
+else
+{
+    sql = string.Format("UPDATE NhanVien SET HoTen = N'{0}', GioiTinh = N'{1}', NgaySinh = '{2}', CCCD = '{3}', SoDienThoai = '{4}', Email = '{5}', DiaChi = N'{6}', MaChucVu = '{7}' WHERE MaNguoiDung = '{8}'", hoten, gioitinh, ngaysinh.ToString("yyyy-MM-dd"), cccd, sodt, email, diachi, machucvu, manv);
+}
